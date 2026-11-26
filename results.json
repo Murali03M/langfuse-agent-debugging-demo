@@ -1,0 +1,93 @@
+{
+  "healthy": {
+    "trace_id": "f12175db354ac9815d422ebbf5df09e8",
+    "session_id": "demo-healthy-8ed75d",
+    "status": "answered",
+    "steps": 4,
+    "input_tokens": 4195,
+    "output_tokens": 1033,
+    "cost_usd": 0.0013547000000000001,
+    "answer": "According to the vLLM 0.34 release notes (https://example.com/vllm-0-34), the release adds CPU KV-cache offload and turns prefix caching on by default. In the release benchmark on a 24 GB GPU, cached tokens rose from 433k to 672k, an increase of about 55.2% (calculated as (672-433)/433*100). I only read the release notes page. I did not open the separate benchmark article (https://example.com/vllm-bench), so I can't confirm the benchmark details beyond what the release notes state."
+  },
+  "loop": {
+    "trace_id": "915644ec175ae2d7cf13ad2a407d9d91",
+    "session_id": "demo-loop-0b7a93",
+    "status": "max_steps_reached",
+    "steps": 8,
+    "input_tokens": 6536,
+    "output_tokens": 1056,
+    "cost_usd": 0.0007496500000000001
+  },
+  "wrong_tool": {
+    "trace_id": "f6783e3eb5b6bf6e9fc62367638b0314",
+    "session_id": "demo-wrong_tool-7e671f",
+    "status": "answered",
+    "steps": 8,
+    "input_tokens": 8439,
+    "output_tokens": 3125,
+    "cost_usd": 0.0032487,
+    "answer": "I couldn't find a source describing vLLM 0.34's KV cache changes or its cached-token benchmark, so I can't give you a percent growth figure.\n\nWhat I checked:\n- Four notes searches on 0.34 KV cache, release notes, and benchmarks returned only an October note saying your team runs vLLM 0.31 and that KV cache offload isn't supported yet.\n- The GitHub releases page, the v0.34.0 tag page, and the PyPI project page all returned 404 from my fetch tool.\n\nThe release may not be out yet, or the version string may differ. To get the answer quickly, check the vllm-project/vllm GitHub releases page and the vLLM blog for the 0.34 notes and benchmark table, or send me a URL that works and I'll pull the KV cache section and calculate the percent change from the cached-token numbers."
+  },
+  "silent_error": {
+    "trace_id": "2da1d40b31697137eed313d927853037",
+    "session_id": "demo-silent_error-83b67c",
+    "status": "answered",
+    "steps": 8,
+    "input_tokens": 8784,
+    "output_tokens": 2713,
+    "cost_usd": 0.00295685,
+    "answer": "I could not verify either part of your question. The two pages (example.com/vllm-0-34 and example.com/vllm-bench) returned no content when fetched, including on retry, so I can't say what vLLM 0.34 changed for the KV cache or by what percent cached tokens grew in the benchmark.\n\nWhat the search results do show is only titles: the 0.34 release notes are titled 'KV cache offload, faster prefix caching', which suggests KV cache offload and prefix caching changes, and the benchmark is titled 'vLLM 0.34 vs 0.33 throughput'. Those titles don't give a cached-token growth figure.\n\nYour private note from October says you run vLLM 0.31 and that KV cache offload was not yet supported. That predates 0.34, so it doesn't answer the question either.\n\nTo get the numbers, open the release notes and the benchmark post directly, or send me a link that loads, and I'll pull the figures. The percent should be (new \u2212 old) / old \u00d7 100 from the cached-token values in the benchmark."
+  },
+  "context_blowup": {
+    "trace_id": "3856040c3edd253ead96cbe980ab7d12",
+    "session_id": "demo-context_blowup-7f49e1",
+    "status": "answered",
+    "steps": 7,
+    "input_tokens": 83888,
+    "output_tokens": 3528,
+    "cost_usd": 0.0185402,
+    "answer": "vLLM 0.34 adds KV cache offload and faster prefix caching; on Llama-3-8B at batch 64 it served 1,910 tok/s vs 1,640 tok/s on 0.33 (+16%).\nLangfuse's Python SDK now builds fully on OpenTelemetry, so spans, generations and tool calls nest automatically under one trace; the source gives no adoption or performance figure.\nAgent evals: CORE-Bench showed a frontier model scoring 42% before grading bugs were fixed and 95% after, a 53-point swing from the grader alone. (Sources are undated, so 'this week' is unverified.)"
+  },
+  "cost_spike": {
+    "trace_id": "dd71013272a96f155c8b0e70020317e0",
+    "session_id": "demo-cost_spike-10bd89",
+    "status": "answered",
+    "steps": 8,
+    "input_tokens": 9314,
+    "output_tokens": 1651,
+    "cost_usd": 0.107468,
+    "answer": "1) vLLM 0.34 adds CPU KV-cache offload and turns prefix caching on by default. On a 24 GB GPU, cached tokens rose from 433k to 672k, about 55% more.\n2) Langfuse's Python SDK is now built fully on OpenTelemetry, so spans, generations and tool calls nest automatically under one trace. The source gave no number, so I don't have a figure for this one.\n3) Agent evals: a frontier model scored 42% on CORE-Bench, and after grading bugs were fixed the same runs scored 95%, a 53-point jump. Grader quality can swing agent scores a lot.\nNote: the pages I fetched don't show publication dates, so I couldn't confirm all three are from this week."
+  },
+  "replay_loop": {
+    "trace_id": "1a2fd73aa025a1933a74259788bc2f0f",
+    "session_id": "demo-loop-0b7a93",
+    "status": "answered",
+    "steps": 4,
+    "input_tokens": 4195,
+    "output_tokens": 1106,
+    "cost_usd": 0.00059567,
+    "answer": "According to the vLLM 0.34 release notes page (https://example.com/vllm-0-34), vLLM 0.34 adds CPU KV-cache offload and turns prefix caching on by default. In the release benchmark on a 24 GB GPU, cached tokens rose from 433k to 672k, which is about a 55.2% increase ((672-433)/433 \u00d7 100 \u2248 55.2). I only fetched the release notes page; I did not open the separate benchmark page (https://example.com/vllm-bench), so the benchmark figures come from the release notes summary.",
+    "replay_of": "915644ec175ae2d7cf13ad2a407d9d91"
+  },
+  "replay_silent_error": {
+    "trace_id": "147a4f89d0c01bbdd5cccbe15c3e6d98",
+    "session_id": "demo-silent_error-83b67c",
+    "status": "answered",
+    "steps": 5,
+    "input_tokens": 5513,
+    "output_tokens": 1534,
+    "cost_usd": 0.00150836,
+    "answer": "I couldn't find the answer to either part of your question.\n\n- **KV cache changes:** Both pages that could answer this timed out (fetch_page, 2.0s limit): https://example.com/vllm-0-34 and https://example.com/vllm-bench. A second search returned the same two results. The only information I have is the page titles. The release-notes title reads \"vLLM 0.34 release notes: KV cache offload, faster prefix caching,\" which suggests KV cache offload and faster prefix caching were involved, but I haven't read the notes, so I can't confirm the specifics.\n- **Cached token growth:** I have no figure for this. The benchmark page (\"Benchmark: vLLM 0.34 vs 0.33 throughput\") timed out, so I can't give a percentage.\n\nTo get these answers, try opening the release notes and benchmark pages directly, or ask me to retry the fetches later. If the release notes are on the official vLLM site or GitHub releases page, those would be more reliable than the example.com URLs returned by search.",
+    "replay_of": "2da1d40b31697137eed313d927853037"
+  },
+  "healthy_week": {
+    "trace_id": "986f8f8604ef940a5119512564a1ecdb",
+    "session_id": "demo-healthy_week-d24f85",
+    "status": "answered",
+    "steps": 6,
+    "input_tokens": 7015,
+    "output_tokens": 2580,
+    "cost_usd": 0.0026918,
+    "answer": "vLLM: vLLM 0.34 served 1,910 tok/s vs 1,640 tok/s on 0.33 for Llama-3-8B at batch 64, a +16% throughput gain (per the benchmark page; the release notes also cover KV cache offload and faster prefix caching).\nLangfuse: The Langfuse Python SDK now moves fully onto OpenTelemetry, so spans, generations and tool calls nest automatically under one trace. The fetched page gave no number for this, so I have none to report.\nAgent evals: On CORE-Bench, a frontier model scored 42%, and after fixing grading bugs the same runs scored 95%, showing how much agent scores depend on the grader.\nCaveat: The search results and fetched pages did not include publication dates, so I could not confirm that all of this is from this week."
+  }
+}
